@@ -15,7 +15,10 @@ npm install
 npm run dev
 ```
 
-Próximas fases: Supabase (esquema con RLS), login por rol, citas, chat, cobros con Mercado Pago.
+## Base de datos
+Esquema, políticas RLS, datos iniciales y pruebas en [`supabase/`](supabase/README.md).
+
+Próximas fases: conectar la app a Supabase, login por rol, citas, chat y cobros con Mercado Pago.
 
 ## Transcripción de voz
 `POST /api/transcribir` recibe el audio y lo transcribe con `whisper-large-v3-turbo` (API compatible con OpenAI; por defecto Groq).

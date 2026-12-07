@@ -11,7 +11,7 @@ function Perfil({ m }: { m: Medico }) {
     <section className="rounded-card border border-line bg-surface p-6 sm:p-8">
       <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-start sm:text-left">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={m.foto} alt={m.nombre} width={128} height={128} className="h-32 w-32 shrink-0 rounded-full border-4 border-primary-soft object-cover" />
+        <img src={m.foto} alt={m.nombre} width={160} height={160} className="h-40 w-40 shrink-0 rounded-full object-cover" />
         <div className="flex-1">
           <p className="text-sm text-muted">{m.titulo}</p>
           <h1 className="mt-1 text-3xl font-semibold tracking-tight">Especialista en {m.esp[0]}</h1>
@@ -33,7 +33,7 @@ function Perfil({ m }: { m: Medico }) {
           <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted">Contacto</h2>
           <ul className="space-y-3 text-sm">
             <li className="flex gap-3"><MapPin size={17} className="mt-0.5 shrink-0 text-muted" /><span>{m.clinica}<br /><span className="text-muted">{m.ciudad}</span></span></li>
-            <li className="flex gap-3"><Phone size={17} className="mt-0.5 shrink-0 text-muted" /><a className="text-primary underline" href={`https://wa.me/${m.whatsapp}`}>WhatsApp {m.tel}</a></li>
+            <li className="flex gap-3"><Phone size={17} className="mt-0.5 shrink-0 text-muted" /><span>WhatsApp {m.tel}</span></li>
           </ul>
         </div>
         <div>

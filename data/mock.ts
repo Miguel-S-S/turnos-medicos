@@ -1,9 +1,9 @@
 // Datos de ejemplo para las maquetas. No son datos reales.
 // De momento hay un solo profesional. La plataforma está pensada para sumar más: todo lo que lista médicos lee de esta tabla.
-// Datos tomados de la imagen de difusión y del perfil que envió Miguel. Falta confirmar: nombre, matrícula y horarios.
+// Datos tomados de la imagen de difusión y del perfil que envió Miguel. Falta confirmar: matrícula y horarios.
 export const medicos = [
   {
-    id: 1, nombre: 'Dr. (nombre a confirmar)', titulo: 'Médico cardiólogo', foto: '/profesional.jpg',
+    id: 1, nombre: 'Dr. Manuel Saucedo', titulo: 'Médico cardiólogo', foto: '/profesional.jpg',
     esp: ['Cardiología'],
     servicios: ['Electrocardiograma', 'Ecocardiograma', 'Holter', 'Ergometría', 'Presurometría'],
     clinica: 'Clínica Sáenz Peña', ciudad: 'Presidencia Roque Sáenz Peña',
