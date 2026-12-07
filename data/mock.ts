@@ -1,16 +1,22 @@
 // Datos de ejemplo para las maquetas. No son datos reales.
+// De momento hay un solo profesional. La plataforma está pensada para sumar más: todo lo que lista médicos lee de esta tabla.
 export const medicos = [
-  { id: 1, nombre: 'Dra. Laura Méndez', esp: ['Cardiología clínica', 'Prevención'], clinica: 'Consultorio Centro, Mendoza', mail: 'lmendez@ejemplo.com', activo: true },
-  { id: 2, nombre: 'Dr. Martín Ríos', esp: ['Arritmias', 'Electrofisiología'], clinica: 'Clínica del Sol, Córdoba', mail: 'mrios@ejemplo.com', activo: true },
-  { id: 3, nombre: 'Dra. Ana Sosa', esp: ['Ecocardiografía'], clinica: 'Centro Cardiológico Norte, Rosario', mail: 'asosa@ejemplo.com', activo: false },
+  {
+    id: 1, nombre: 'Dra. Laura Méndez', titulo: 'Médica cardióloga', matricula: 'MP 12345',
+    esp: ['Cardiología clínica', 'Prevención cardiovascular'],
+    clinica: 'Consultorio Centro, Av. San Martín 1234, Mendoza', mail: 'lmendez@ejemplo.com', tel: '+54 261 555-0123',
+    bio: 'Atención de adultos con foco en hipertensión, arritmias y prevención. Consultas presenciales, por videollamada y por chat.',
+    horarios: [['Lunes y miércoles', '09:00 a 13:00'], ['Martes y jueves', '14:00 a 19:00'], ['Viernes', '09:00 a 12:00']],
+    activo: true,
+  },
 ]
 export const especialidades = ['Cardiología clínica', 'Arritmias', 'Electrofisiología', 'Ecocardiografía', 'Prevención', 'Insuficiencia cardíaca']
 export const citas = [
   { id: 1, fecha: 'Lun 8 dic · 10:00', medico: 'Dra. Laura Méndez', paciente: 'José Luis Saucedo', estado: 'Confirmada', modalidad: 'Presencial' },
   { id: 2, fecha: 'Lun 8 dic · 11:30', medico: 'Dra. Laura Méndez', paciente: 'María Fernández', estado: 'Solicitada', modalidad: 'Videollamada' },
-  { id: 3, fecha: 'Mar 9 dic · 09:00', medico: 'Dr. Martín Ríos', paciente: 'Carlos Peralta', estado: 'Reprogramada', modalidad: 'Presencial' },
+  { id: 3, fecha: 'Mar 9 dic · 09:00', medico: 'Dra. Laura Méndez', paciente: 'Carlos Peralta', estado: 'Reprogramada', modalidad: 'Presencial' },
   { id: 4, fecha: 'Vie 5 dic · 16:00', medico: 'Dra. Laura Méndez', paciente: 'Ana Quiroga', estado: 'Realizada', modalidad: 'Presencial' },
-  { id: 5, fecha: 'Jue 4 dic · 12:00', medico: 'Dr. Martín Ríos', paciente: 'Rubén Díaz', estado: 'Cancelada', modalidad: 'Videollamada' },
+  { id: 5, fecha: 'Jue 4 dic · 12:00', medico: 'Dra. Laura Méndez', paciente: 'Rubén Díaz', estado: 'Cancelada', modalidad: 'Videollamada' },
 ]
 export const estadoTone = { Confirmada: 'primary', Solicitada: 'warn', Reprogramada: 'warn', Realizada: 'ok', Cancelada: 'danger' } as const
 export const pacientes = [

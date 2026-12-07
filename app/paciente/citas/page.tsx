@@ -1,4 +1,5 @@
 import { Badge, Card } from '@/components/ui'
+import { medicos } from '@/data/mock'
 
 const horas = ['09:00', '09:30', '10:30', '11:00', '16:00', '16:30']
 export default function Page() {
@@ -7,8 +8,8 @@ export default function Page() {
       <h1 className="text-xl font-semibold">Sacar un turno</h1>
       <Card title="1. Elegí un médico">
         <div className="space-y-2">
-          {[['Dra. Laura Méndez', 'Cardiología clínica · Prevención', true], ['Dr. Martín Ríos', 'Arritmias · Electrofisiología', false]].map(([n, e, on]) => (
-            <div key={n as string} className={`rounded-lg border p-3 ${on ? 'border-primary bg-primary-soft' : 'border-line'}`}><p className="text-sm font-medium">{n as string}</p><p className="text-xs text-muted">{e as string}</p></div>
+          {medicos.filter((m) => m.activo).map((m, i) => (
+            <div key={m.id} className={`rounded-lg border p-3 ${i === 0 ? 'border-primary bg-primary-soft' : 'border-line'}`}><p className="text-sm font-medium">{m.nombre}</p><p className="text-xs text-muted">{m.esp.join(' · ')}</p></div>
           ))}
         </div>
       </Card>

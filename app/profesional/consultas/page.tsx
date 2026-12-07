@@ -1,4 +1,4 @@
-import { Paperclip, Send } from 'lucide-react'
+import { ConsultaChat } from '@/components/consulta-chat'
 import { Avatar, Badge, Button, Card, PageHeader } from '@/components/ui'
 import { hilos } from '@/data/mock'
 
@@ -22,21 +22,7 @@ export default function Page() {
           </ul>
         </Card>
 
-        <Card title="José Luis Saucedo · Mareos al levantarme" action={<div className="flex gap-2"><Button variant="secondary">Es simple</Button><Button>Es compleja · fijar monto</Button></div>}>
-          <div className="flex h-[420px] flex-col">
-            <div className="flex-1 space-y-3 overflow-y-auto">
-              <p className="max-w-[80%] rounded-2xl rounded-bl-sm bg-surface-2 px-4 py-2 text-sm">Doctora, desde hace tres días me mareo al levantarme de la cama. Adjunto mis últimas presiones.<span className="mt-1 block text-[10px] text-muted">09:38</span></p>
-              <p className="max-w-[80%] rounded-2xl rounded-bl-sm bg-surface-2 px-4 py-2 text-sm">📎 presiones_semana.pdf<span className="mt-1 block text-[10px] text-muted">09:41</span></p>
-              <p className="ml-auto max-w-[80%] rounded-2xl rounded-br-sm bg-primary px-4 py-2 text-sm text-primary-fg">Gracias, José. Veo valores variables. Lo reviso con tu historia y te respondo.<span className="mt-1 block text-[10px] opacity-70">09:50 ✓✓</span></p>
-              <p className="mx-auto w-fit rounded-full bg-warn-soft px-3 py-1 text-xs text-warn">Clasificada como compleja · $ 18.000 · esperando pago del paciente</p>
-            </div>
-            <div className="mt-3 flex items-center gap-2 border-t border-line pt-3">
-              <button aria-label="Adjuntar" className="rounded-lg p-2 text-muted hover:bg-surface-2"><Paperclip size={18} /></button>
-              <input placeholder="Escribí una respuesta (se habilita al confirmarse el pago)" className="flex-1 rounded-lg border border-line bg-surface-2 px-3 py-2 text-sm outline-none" />
-              <Button><Send size={15} /></Button>
-            </div>
-          </div>
-        </Card>
+        <ConsultaChat />
 
         <Card title="Historia clínica" action={<Badge tone="danger">Alerta</Badge>}>
           <dl className="space-y-3 text-sm">

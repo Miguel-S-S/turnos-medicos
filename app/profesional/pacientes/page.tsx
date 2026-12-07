@@ -1,5 +1,6 @@
 import { Download, Eye, FileText, Paperclip, Printer } from 'lucide-react'
 import { Sparkline } from '@/components/charts'
+import { DictationField } from '@/components/dictation-field'
 import { Avatar, Badge, Button, Card, PageHeader } from '@/components/ui'
 import { pacientes, presion, pulso } from '@/data/mock'
 
@@ -30,6 +31,15 @@ export default function Page() {
               <div><p className="mb-1 text-xs uppercase tracking-wide text-muted">Presión sistólica</p><div className="h-16"><Sparkline data={presion} /></div></div>
               <div><p className="mb-1 text-xs uppercase tracking-wide text-muted">Frecuencia cardíaca</p><div className="h-16"><Sparkline data={pulso} color="var(--chart-2)" /></div></div>
             </div>
+          </Card>
+
+          <Card title="Nueva evolución" action={<Badge tone="primary">Podés dictar cada campo</Badge>}>
+            <div className="grid gap-4 lg:grid-cols-2">
+              <DictationField label="Motivo de consulta" rows={3} placeholder="Escribí o dictá el motivo" />
+              <DictationField label="Examen físico y evolución" rows={3} placeholder="Escribí o dictá la evolución" />
+              <div className="lg:col-span-2"><DictationField label="Indicaciones y plan" rows={3} placeholder="Escribí o dictá las indicaciones" /></div>
+            </div>
+            <div className="mt-4 flex justify-end"><Button>Guardar en la historia clínica</Button></div>
           </Card>
 
           <div className="grid gap-5 xl:grid-cols-3">

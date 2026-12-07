@@ -4,9 +4,7 @@ import { Badge, Button, Card, PageHeader, Table } from '@/components/ui'
 const usuarios = [
   { n: 'Admin del sistema', m: 'admin@ejemplo.com', r: 'Administrador', a: true },
   { n: 'Laura Méndez', m: 'lmendez@ejemplo.com', r: 'Profesional', a: true },
-  { n: 'Martín Ríos', m: 'mrios@ejemplo.com', r: 'Profesional', a: true },
   { n: 'José Luis Saucedo', m: 'jsaucedo@ejemplo.com', r: 'Paciente', a: true },
-  { n: 'Ana Sosa', m: 'asosa@ejemplo.com', r: 'Profesional', a: false },
 ]
 export default function Page() {
   return (

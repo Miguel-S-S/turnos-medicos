@@ -7,7 +7,7 @@ export default function AdminInicio() {
     <>
       <PageHeader title="Inicio" subtitle="Resumen general del sistema" />
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <Stat label="Médicos activos" value="2" hint="1 inactivo" />
+        <Stat label="Médicos activos" value="1" />
         <Stat label="Pacientes" value="148" hint="+12 este mes" tone="ok" />
         <Stat label="Citas esta semana" value="36" hint="5 por confirmar" tone="warn" />
         <Stat label="Cobros del mes" value="$ 418.000" hint="3 transferencias a revisar" tone="warn" />
