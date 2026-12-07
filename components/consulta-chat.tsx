@@ -1,8 +1,8 @@
 'use client'
 
-import { Mic, Paperclip, Send, Square, Trash2 } from 'lucide-react'
-import { useRef, useState } from 'react'
-import { useDictation } from '@/lib/speech'
+import { Loader2, Mic, Paperclip, Send, Square, Trash2 } from 'lucide-react'
+import { useState } from 'react'
+import { transcribir, useRecorder } from '@/lib/recorder'
 import { Button, Card, inputCls } from './ui'
 
 type Msg = { id: number; from: 'paciente' | 'profesional'; text?: string; audio?: string; hora: string }
@@ -16,37 +16,24 @@ const ahora = () => new Date().toLocaleTimeString('es-AR', { hour: '2-digit', mi
 export function ConsultaChat() {
   const [msgs, setMsgs] = useState<Msg[]>(inicial)
   const [texto, setTexto] = useState('')
-  const [grabando, setGrabando] = useState(false)
-  const [borrador, setBorrador] = useState<{ url: string; transcripcion: string } | null>(null)
+  const [borrador, setBorrador] = useState<{ url: string; transcripcion: string; transcribiendo: boolean } | null>(null)
   const [error, setError] = useState('')
-  const mr = useRef<MediaRecorder | null>(null)
-  const chunks = useRef<Blob[]>([])
-  const transcripcion = useRef('')
-  const dict = useDictation((c) => { transcripcion.current = transcripcion.current ? `${transcripcion.current} ${c}` : c })
+  const { recording: grabando, start, stop } = useRecorder()
 
   const add = (m: Omit<Msg, 'id' | 'hora' | 'from'>) => setMsgs((p) => [...p, { id: p.length + 1, from: 'profesional', hora: ahora(), ...m }])
 
-  const grabar = async () => {
-    setError('')
+  const grabar = () => { setError(''); start().catch(() => setError('No se pudo acceder al micrófono. Revisá el permiso del navegador.')) }
+  const detener = async () => {
+    const blob = await stop()
+    setBorrador({ url: URL.createObjectURL(blob), transcripcion: '', transcribiendo: true })
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-      const r = new MediaRecorder(stream)
-      chunks.current = []
-      transcripcion.current = ''
-      r.ondataavailable = (e) => chunks.current.push(e.data)
-      r.onstop = () => {
-        stream.getTracks().forEach((t) => t.stop())
-        setBorrador({ url: URL.createObjectURL(new Blob(chunks.current, { type: r.mimeType })), transcripcion: transcripcion.current })
-      }
-      r.start()
-      mr.current = r
-      dict.start()
-      setGrabando(true)
-    } catch {
-      setError('No se pudo acceder al micrófono. Revisá el permiso del navegador.')
+      const t = await transcribir(blob)
+      setBorrador((b) => (b ? { ...b, transcripcion: t, transcribiendo: false } : b))
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'No se pudo transcribir el audio.')
+      setBorrador((b) => (b ? { ...b, transcribiendo: false } : b))
     }
   }
-  const detener = () => { mr.current?.stop(); dict.stop(); setGrabando(false) }
 
   const enviarTexto = () => { if (texto.trim()) { add({ text: texto.trim() }); setTexto('') } }
   const enviar = (modo: 'audio' | 'texto' | 'ambos') => {
@@ -72,9 +59,10 @@ export function ConsultaChat() {
         {borrador && (
           <div className="mt-3 space-y-3 rounded-lg border border-line bg-surface-2 p-3">
             <audio controls src={borrador.url} className="h-9 w-full" />
-            <textarea rows={3} value={borrador.transcripcion} onChange={(e) => setBorrador({ ...borrador, transcripcion: e.target.value })} placeholder={dict.supported ? 'La transcripción aparece acá y podés corregirla' : 'Este navegador no transcribe. Podés enviar solo el audio.'} className={inputCls} />
+            <textarea rows={3} value={borrador.transcripcion} onChange={(e) => setBorrador({ ...borrador, transcripcion: e.target.value })} placeholder={borrador.transcribiendo ? 'Transcribiendo…' : 'La transcripción aparece acá y podés corregirla'} disabled={borrador.transcribiendo} className={inputCls} />
             <div className="flex flex-wrap gap-2">
               <Button onClick={() => enviar('audio')}>Enviar audio</Button>
+              {borrador.transcribiendo && <span className="inline-flex items-center gap-2 text-xs text-muted"><Loader2 size={14} className="animate-spin" /> Transcribiendo con Whisper…</span>}
               <Button variant="secondary" onClick={() => enviar('texto')}>Enviar como texto</Button>
               <Button variant="secondary" onClick={() => enviar('ambos')}>Ambos</Button>
               <Button variant="ghost" onClick={() => setBorrador(null)}><Trash2 size={14} /> Descartar</Button>
@@ -82,7 +70,7 @@ export function ConsultaChat() {
           </div>
         )}
 
-        {grabando && <p className="mt-3 flex items-center gap-2 text-sm text-danger"><span className="h-2.5 w-2.5 animate-pulse rounded-full bg-danger" />Grabando… {dict.interim && <em className="text-muted">{dict.interim}</em>}</p>}
+        {grabando && <p className="mt-3 flex items-center gap-2 text-sm text-danger"><span className="h-2.5 w-2.5 animate-pulse rounded-full bg-danger" />Grabando…</p>}
         {error && <p className="mt-3 text-sm text-danger">{error}</p>}
 
         <div className="mt-3 flex items-center gap-2 border-t border-line pt-3">

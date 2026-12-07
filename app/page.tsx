@@ -1,6 +1,6 @@
 import Link from 'next/link'
-import { Calendar, Clock, HeartPulse, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
-import { Avatar, Badge, Button } from '@/components/ui'
+import { Briefcase, Calendar, Check, GraduationCap, HeartPulse, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { Badge, Button } from '@/components/ui'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { medicos } from '@/data/mock'
 
@@ -9,25 +9,39 @@ type Medico = (typeof medicos)[number]
 function Perfil({ m }: { m: Medico }) {
   return (
     <section className="rounded-card border border-line bg-surface p-6 sm:p-8">
-      <div className="flex flex-col gap-6 sm:flex-row">
-        <Avatar name={m.nombre.replace('Dra. ', '').replace('Dr. ', '')} size={96} />
+      <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-start sm:text-left">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={m.foto} alt={m.nombre} width={128} height={128} className="h-32 w-32 shrink-0 rounded-full border-4 border-primary-soft object-cover" />
         <div className="flex-1">
-          <p className="text-sm text-muted">{m.titulo} · {m.matricula}</p>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight">{m.nombre}</h1>
-          <div className="mt-3 flex flex-wrap gap-2">{m.esp.map((e) => <Badge key={e} tone="primary">{e}</Badge>)}</div>
-          <p className="mt-4 max-w-xl text-muted">{m.bio}</p>
-          <div className="mt-5 flex flex-wrap gap-3"><Link href="/paciente/citas"><Button><Calendar size={15} /> Sacar turno</Button></Link><Link href="/paciente/chat"><Button variant="secondary"><MessageCircle size={15} /> Hacer una consulta</Button></Link></div>
+          <p className="text-sm text-muted">{m.titulo}</p>
+          <h1 className="mt-1 text-3xl font-semibold tracking-tight">Especialista en {m.esp[0]}</h1>
+          <p className="mt-1 text-lg text-muted">{m.nombre}</p>
+          <div className="mt-5 flex flex-wrap justify-center gap-3 sm:justify-start">
+            <Link href="/paciente/citas"><Button><Calendar size={15} /> Solicitá tu turno</Button></Link>
+            <Link href="/paciente/chat"><Button variant="secondary"><MessageCircle size={15} /> Hacer una consulta</Button></Link>
+          </div>
         </div>
       </div>
-      <div className="mt-8 grid gap-6 border-t border-line pt-6 sm:grid-cols-2">
-        <ul className="space-y-3 text-sm">
-          <li className="flex gap-3"><MapPin size={17} className="mt-0.5 text-muted" />{m.clinica}</li>
-          <li className="flex gap-3"><Phone size={17} className="mt-0.5 text-muted" />{m.tel}</li>
-          <li className="flex gap-3"><Mail size={17} className="mt-0.5 text-muted" />{m.mail}</li>
-        </ul>
+
+      <div className="mt-8 border-t border-line pt-6">
+        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted">Estudios y servicios</h2>
+        <ul className="grid gap-2 sm:grid-cols-3">{m.servicios.map((x) => <li key={x} className="flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-3 py-2 text-sm font-medium"><Check size={16} className="text-accent" />{x}</li>)}</ul>
+      </div>
+
+      <div className="mt-8 grid gap-8 border-t border-line pt-6 sm:grid-cols-2">
         <div>
-          <p className="mb-2 flex items-center gap-2 text-sm font-medium"><Clock size={16} className="text-muted" /> Horarios de atención</p>
-          <dl className="space-y-1 text-sm">{m.horarios.map(([d, h]) => <div key={d} className="flex justify-between border-b border-line py-1 last:border-0"><dt className="text-muted">{d}</dt><dd>{h}</dd></div>)}</dl>
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted">Contacto</h2>
+          <ul className="space-y-3 text-sm">
+            <li className="flex gap-3"><MapPin size={17} className="mt-0.5 shrink-0 text-muted" /><span>{m.clinica}<br /><span className="text-muted">{m.ciudad}</span></span></li>
+            <li className="flex gap-3"><Phone size={17} className="mt-0.5 shrink-0 text-muted" /><a className="text-primary underline" href={`https://wa.me/${m.whatsapp}`}>WhatsApp {m.tel}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted">Trayectoria y formación</h2>
+          <ul className="space-y-2 text-sm">
+            {m.trayectoria.map(([t, d]) => <li key={t} className="flex gap-3"><Briefcase size={17} className="mt-0.5 shrink-0 text-muted" /><span>{t}<br /><span className="text-muted">{d}</span></span></li>)}
+            {m.formacion.map((f) => <li key={f} className="flex gap-3"><GraduationCap size={17} className="mt-0.5 shrink-0 text-muted" />{f}</li>)}
+          </ul>
         </div>
       </div>
     </section>

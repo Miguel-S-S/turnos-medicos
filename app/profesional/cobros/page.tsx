@@ -14,7 +14,7 @@ export default function Page() {
       <div className="mt-5 grid gap-5 lg:grid-cols-3">
         <Card title="Métodos de cobro" className="lg:col-span-1" action={<Button variant="secondary"><Plus size={14} /> Otro método</Button>}>
           <ul className="space-y-3">
-            {[[Wallet, 'Mercado Pago', 'Cuenta conectada', true], [Landmark, 'Transferencia bancaria', 'Alias: laura.mendez.cardio', true], [Banknote, 'Efectivo en consultorio', 'Solo para citas presenciales', false]].map(([I, n, d, on]) => {
+            {[[Wallet, 'Mercado Pago', 'Cuenta conectada', true], [Landmark, 'Transferencia bancaria', 'Alias a configurar', true], [Banknote, 'Efectivo en consultorio', 'Solo para citas presenciales', false]].map(([I, n, d, on]) => {
               const Icon = I as typeof Wallet
               return <li key={n as string} className="flex items-center gap-3 rounded-lg border border-line p-3"><Icon size={18} className="text-primary" /><div className="flex-1"><p className="text-sm font-medium">{n as string}</p><p className="text-xs text-muted">{d as string}</p></div><Badge tone={on ? 'ok' : 'neutral'}>{on ? 'Activo' : 'Inactivo'}</Badge></li>
             })}

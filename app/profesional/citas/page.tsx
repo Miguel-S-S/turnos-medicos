@@ -11,7 +11,7 @@ export default function Page() {
       <div className="grid gap-5 lg:grid-cols-3">
         <Card title="Mis citas" className="lg:col-span-2">
           <Table head={['Horario', 'Paciente', 'Modalidad', 'Estado', '']}
-            rows={citas.filter((c) => c.medico.includes('Méndez')).map((c) => [c.fecha, c.paciente, c.modalidad, <Badge key={c.id} tone={estadoTone[c.estado as keyof typeof estadoTone]}>{c.estado}</Badge>,
+            rows={citas.map((c) => [c.fecha, c.paciente, c.modalidad, <Badge key={c.id} tone={estadoTone[c.estado as keyof typeof estadoTone]}>{c.estado}</Badge>,
               c.estado === 'Solicitada' ? <div key="a" className="flex gap-2"><Button>Confirmar</Button><Button variant="secondary">Reprogramar</Button></div> : <Button key="a" variant="ghost">Ver</Button>])} />
         </Card>
         <Card title="Mi disponibilidad" action={<Button variant="secondary">Guardar</Button>}>

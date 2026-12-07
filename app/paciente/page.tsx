@@ -6,7 +6,7 @@ export default function Page() {
   return (
     <>
       <div><p className="text-sm text-muted">Hola,</p><h1 className="text-2xl font-semibold">José Luis</h1></div>
-      <Card title="Próxima cita"><div className="flex items-center gap-3"><CalendarClock className="text-primary" /><div><p className="font-medium">Lunes 8 de diciembre · 10:00</p><p className="text-sm text-muted">Dra. Laura Méndez · Presencial</p></div></div><Badge tone="primary">Confirmada</Badge></Card>
+      <Card title="Próxima cita"><div className="flex items-center gap-3"><CalendarClock className="text-primary" /><div><p className="font-medium">Lunes 8 de diciembre · 10:00</p><p className="text-sm text-muted">Clínica Sáenz Peña · Presencial</p></div></div><Badge tone="primary">Confirmada</Badge></Card>
       <Card title="Hoy tenés que tomar"><div className="flex items-center gap-3"><Pill className="text-accent" /><div><p className="font-medium">Aspirina 100 mg · 14:00</p><p className="text-sm text-muted">Con comida</p></div></div></Card>
       <div className="grid grid-cols-2 gap-3">
         <Link href="/paciente/chat" className="flex flex-col items-center gap-2 rounded-card border border-line bg-surface p-5 text-center text-sm font-medium"><MessageCircle className="text-primary" size={28} />Hacer una consulta</Link>

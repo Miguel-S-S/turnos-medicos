@@ -9,7 +9,7 @@ export default function Page() {
       <Card>
         <Table head={['Médico', 'Especialidades', 'Consultorio', 'Estado', 'Acciones']}
           rows={medicos.map((m) => [
-            <div key="n" className="flex items-center gap-3"><Avatar name={m.nombre.replace(/Dra?\. /, '')} /><div><p className="font-medium">{m.nombre}</p><p className="text-xs text-muted">{m.mail}</p></div></div>,
+            <div key="n" className="flex items-center gap-3"><Avatar name={m.nombre.replace(/^Dra?\. /, '')} /><div><p className="font-medium">{m.nombre}</p><p className="text-xs text-muted">{m.tel}</p></div></div>,
             <div key="e" className="flex flex-wrap gap-1">{m.esp.map((e) => <Badge key={e}>{e}</Badge>)}</div>,
             m.clinica,
             <Badge key="s" tone={m.activo ? 'ok' : 'neutral'}>{m.activo ? 'Activo' : 'Inactivo'}</Badge>,

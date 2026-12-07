@@ -3,6 +3,7 @@ import { Bell, HeartPulse, Search } from 'lucide-react'
 import { Sidebar, type NavItem } from './sidebar'
 import { ThemeToggle } from './theme-toggle'
 import { Avatar } from './ui'
+import { medicos } from '@/data/mock'
 
 const roles = {
   admin: {
@@ -18,7 +19,7 @@ const roles = {
     ] as NavItem[],
   },
   profesional: {
-    label: 'Profesional', user: 'Dra. Laura Méndez', base: '/profesional',
+    label: 'Profesional', user: medicos[0].nombre, base: '/profesional',
     nav: [
       { href: '/profesional', label: 'Inicio', icon: 'home' },
       { href: '/profesional/citas', label: 'Citas y agenda', icon: 'calendar' },
@@ -52,7 +53,7 @@ export function Shell({ role, children }: { role: keyof typeof roles; children: 
             <button aria-label="Avisos" className="relative rounded-lg border border-line p-2 text-muted hover:bg-surface-2">
               <Bell size={16} /><span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-accent" />
             </button>
-            <div className="flex items-center gap-2"><Avatar name={r.user.replace('Dra. ', '')} /><div className="hidden text-sm leading-tight sm:block"><p className="font-medium">{r.user}</p><p className="text-xs text-muted">{r.label}</p></div></div>
+            <div className="flex items-center gap-2"><Avatar name={r.user.replace(/^Dra?\. /, '')} /><div className="hidden text-sm leading-tight sm:block"><p className="font-medium">{r.user}</p><p className="text-xs text-muted">{r.label}</p></div></div>
           </div>
         </header>
         <main className="flex-1 p-5 md:p-8">{children}</main>

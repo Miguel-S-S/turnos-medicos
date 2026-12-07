@@ -16,3 +16,8 @@ npm run dev
 ```
 
 Próximas fases: Supabase (esquema con RLS), login por rol, citas, chat, cobros con Mercado Pago.
+
+## Transcripción de voz
+`POST /api/transcribir` recibe el audio y lo transcribe con `whisper-large-v3-turbo` (API compatible con OpenAI; por defecto Groq).
+Configurá `TRANSCRIBE_API_KEY` (ver `.env.example`). Sin clave, el dictado responde que no está configurado.
+Antes de publicar con una clave real, la ruta debe exigir sesión de profesional (llega con el login).
