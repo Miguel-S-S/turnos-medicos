@@ -2,9 +2,11 @@ import Link from 'next/link'
 import { Briefcase, Calendar, Check, GraduationCap, HeartPulse, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { Badge, Button } from '@/components/ui'
 import { ThemeToggle } from '@/components/theme-toggle'
-import { medicos } from '@/data/mock'
+import { listarProfesionalesPublicos } from '@/lib/profesionales'
+import { supabaseConfigurado } from '@/lib/supabase/config'
+import type { ProfesionalPublico } from '@/lib/tipos'
 
-type Medico = (typeof medicos)[number]
+type Medico = ProfesionalPublico
 
 function Perfil({ m }: { m: Medico }) {
   return (
@@ -58,27 +60,27 @@ function Tarjeta({ m }: { m: Medico }) {
   )
 }
 
-export default function Home() {
+export default async function Home() {
   // Un solo médico: se muestra su perfil. Con más de uno: directorio. Mismo origen de datos.
-  const activos = medicos.filter((m) => m.activo)
+  const activos = await listarProfesionalesPublicos()
   return (
     <div className="min-h-screen">
       <header className="flex items-center justify-between border-b border-line bg-surface px-6 py-4">
         <span className="flex items-center gap-2 text-lg font-semibold"><HeartPulse className="text-accent" /> CardioApp</span>
-        <nav className="flex items-center gap-3 text-sm"><ThemeToggle /><Button variant="secondary">Iniciar sesión</Button><Button>Registrarme</Button></nav>
+        <nav className="flex items-center gap-3 text-sm"><ThemeToggle /><Link href="/login"><Button variant="secondary">Iniciar sesión</Button></Link><Link href="/registro"><Button>Registrarme</Button></Link></nav>
       </header>
       <main className="mx-auto max-w-4xl px-6 py-10">
-        {activos.length === 1 ? <Perfil m={activos[0]} /> : (
+        {activos.length === 0 ? <p className="rounded-card border border-line bg-surface p-6 text-muted">Todavía no hay profesionales publicados.</p> : activos.length === 1 ? <Perfil m={activos[0]} /> : (
           <>
             <h1 className="mb-4 text-2xl font-semibold">Nuestros médicos</h1>
             <div className="grid gap-4 sm:grid-cols-2">{activos.map((m) => <Tarjeta key={m.id} m={m} />)}</div>
           </>
         )}
       </main>
-      <footer className="mx-auto max-w-4xl px-6 pb-10 text-xs text-muted">
+      {!supabaseConfigurado && <footer className="mx-auto max-w-4xl px-6 pb-10 text-xs text-muted">
         <p className="border-t border-line pt-4">Accesos de la maqueta (se quitan en producción):{' '}
           <Link className="text-primary underline" href="/admin">Administrador</Link> · <Link className="text-primary underline" href="/profesional">Profesional</Link> · <Link className="text-primary underline" href="/paciente">Paciente</Link></p>
-      </footer>
+      </footer>}
     </div>
   )
 }

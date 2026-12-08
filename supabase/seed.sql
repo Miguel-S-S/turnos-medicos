@@ -22,7 +22,7 @@ begin
   -- Dr. Manuel Saucedo (datos del flyer y del perfil enviados por Miguel; confirmar matrícula)
   perform public.admin_designar_profesional(v_prof, 'Manuel', 'Saucedo', 'Médico cardiólogo');
   update public.profesionales
-     set clinica = 'Clínica Sáenz Peña', ciudad = 'Presidencia Roque Sáenz Peña', whatsapp = '3644-515026', telefono = '3644-515026'
+     set tratamiento = 'Dr.', clinica = 'Clínica Sáenz Peña', ciudad = 'Presidencia Roque Sáenz Peña', whatsapp = '3644-515026', telefono = '3644-515026'
    where id = v_prof;
 
   insert into public.especialidades (nombre) values ('Cardiología') on conflict (nombre) do nothing;

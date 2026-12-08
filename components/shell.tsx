@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Bell, HeartPulse, Search } from 'lucide-react'
+import { Bell, HeartPulse, LogOut, Search } from 'lucide-react'
 import { Sidebar, type NavItem } from './sidebar'
 import { ThemeToggle } from './theme-toggle'
 import { Avatar } from './ui'
@@ -31,8 +31,8 @@ const roles = {
   },
 }
 
-export function Shell({ role, children }: { role: keyof typeof roles; children: React.ReactNode }) {
-  const r = roles[role]
+export function Shell({ role, userName, children }: { role: keyof typeof roles; userName?: string; children: React.ReactNode }) {
+  const r = { ...roles[role], user: userName ?? roles[role].user }
   return (
     <div className="flex min-h-screen">
       <aside className="no-print hidden w-60 shrink-0 border-r border-line bg-surface md:block">
@@ -54,6 +54,7 @@ export function Shell({ role, children }: { role: keyof typeof roles; children: 
               <Bell size={16} /><span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-accent" />
             </button>
             <div className="flex items-center gap-2"><Avatar name={r.user.replace(/^Dra?\. /, '')} /><div className="hidden text-sm leading-tight sm:block"><p className="font-medium">{r.user}</p><p className="text-xs text-muted">{r.label}</p></div></div>
+            {userName && <form action="/auth/signout" method="post"><button aria-label="Cerrar sesión" title="Cerrar sesión" className="rounded-lg border border-line p-2 text-muted hover:bg-surface-2"><LogOut size={16} /></button></form>}
           </div>
         </header>
         <main className="flex-1 p-5 md:p-8">{children}</main>

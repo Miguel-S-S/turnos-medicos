@@ -4,8 +4,11 @@
 //   TRANSCRIBE_API_URL  por defecto Groq: https://api.groq.com/openai/v1/audio/transcriptions
 //   TRANSCRIBE_MODEL    por defecto whisper-large-v3-turbo
 //
-// IMPORTANTE: antes de publicar con una clave real, esta ruta debe exigir sesión de profesional
-// (se agrega con el login de la fase de Supabase). Hoy no tiene autenticación.
+// Con Supabase configurado exige sesión de profesional. Sin Supabase (maqueta) queda abierta,
+// por eso NO cargar una clave real sin configurar Supabase.
+
+import { supabaseConfigurado } from '@/lib/supabase/config'
+import { getSesion } from '@/lib/auth'
 
 const MAX_BYTES = 4 * 1024 * 1024 // Vercel limita el cuerpo de las funciones a 4,5 MB
 
@@ -16,6 +19,12 @@ const GLOSARIO =
   'enalapril, losartán, atenolol, bisoprolol, amlodipina, atorvastatina, aspirina, apixabán, furosemida.'
 
 export async function POST(request: Request) {
+  if (supabaseConfigurado) {
+    const s = await getSesion()
+    if (!s || s.perfil?.rol !== 'profesional' || !s.perfil.activo) {
+      return Response.json({ error: 'no_autorizado', mensaje: 'Solo profesionales con sesión iniciada.' }, { status: 401 })
+    }
+  }
   const key = process.env.TRANSCRIBE_API_KEY
   if (!key) {
     return Response.json({ error: 'no_configurado', mensaje: 'La transcripción no está configurada en el servidor.' }, { status: 503 })
